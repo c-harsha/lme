@@ -18,7 +18,7 @@ interface: don't change them without asking the user.
 | `.github/workflows/refresh.yml` | Runs the fetch daily on `ubuntu-latest` and commits the CSVs |
 | `data/*.csv` | Generated output: `date,cash_settlement,three_month,lme_stock`, from 2008-01-02 |
 | `requirements.txt` | Pinned dependencies |
-| `docs/` | Dashboard, served by GitHub Pages at <https://c-harsha.github.io/lme/> |
+| `docs/` | Dashboard, served by GitHub Pages at <https://lme.kee.in/> |
 | `tests/calc.test.mjs` | Checks for the dashboard calculations |
 
 How a run works: `refresh_all()` handles the metals one by one. `refresh_metal()` reads the
@@ -81,7 +81,9 @@ live check can show 0 rows until the year's first prices appear; that isn't an e
 ## Dashboard
 
 A static page with no build step, libraries or trackers. GitHub Pages publishes `docs/` from `main`
-on every push, which doesn't start a data refresh.
+on every push, which doesn't start a data refresh. `docs/CNAME` sets its address, `lme.kee.in`; keep
+that file. The domain's DNS is a CNAME to `c-harsha.github.io` in Cloudflare, DNS only (not proxied),
+so that GitHub can renew the HTTPS certificate.
 
 - `docs/calc.js` holds every calculation (alloys, rupees, dates, % change) and never touches the
   page. `docs/app.js` draws the page. `METALS` in `app.js` lists what is shown, with alloy weights.

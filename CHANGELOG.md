@@ -33,7 +33,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   close) so official prices are reliably settled before the run.
 
 ### Added
-- Dashboard at <https://c-harsha.github.io/lme/>: interactive graphs of the six metals and
+- Dashboard at <https://lme.kee.in/>: interactive graphs of the six metals and
   Cu-Ni 90-10 and 70-30 in rupees or US dollars, ready-made and free date ranges, and a
   price-increase calculator. Rupee prices use the SBI TT rates from `c-harsha/sbi-tt`.
 - `WINDOWS_SETUP.md`: step-by-step guide to moving development to a Windows computer,

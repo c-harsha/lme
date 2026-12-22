@@ -15,7 +15,7 @@ Each CSV has columns `date, cash_settlement, three_month, lme_stock` with histor
 
 ## Dashboard
 
-**<https://c-harsha.github.io/lme/>** shows interactive graphs of all six metals, plus Cu-Ni 90-10
+**<https://lme.kee.in/>** shows interactive graphs of all six metals, plus Cu-Ni 90-10
 and 70-30, in ₹/kg, ₹/tonne or US$/tonne.
 
 - Choose a ready-made range (1 week to 10 years, or all), enter any two dates, or drag across the
