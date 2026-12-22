@@ -72,12 +72,12 @@ You don't need an SSH key.
 
 ## 4. Clone the repo
 
-Choose a folder that OneDrive doesn't sync (Desktop and Documents often are), because OneDrive
-can lock files inside `.git`.
+The repo goes in `A:\Documents\Claude\work\lme`. Make sure OneDrive or another sync tool isn't
+syncing that folder, because it can lock files inside `.git`.
 
 ```powershell
-mkdir C:\dev -Force
-cd C:\dev
+mkdir A:\Documents\Claude\work -Force
+cd A:\Documents\Claude\work
 gh repo clone c-harsha/lme
 cd lme
 git status
@@ -98,7 +98,7 @@ so nothing should need compiling.
 
 ## 6. Check that it works
 
-Run these from `C:\dev\lme`. None of them changes any data or contacts the monitoring service.
+Run these from `A:\Documents\Claude\work\lme`. None of them changes any data or contacts the monitoring service.
 
 ```powershell
 # 1. The code compiles (prints nothing if OK)
@@ -134,12 +134,12 @@ until the first prices of the year are published.
 
 **Claude Desktop:** start Claude from the Start menu, sign in and open the **Code** tab (it needs
 a paid Claude plan). By the prompt box, set the environment to **Local**, then use the project
-folder control → **Open folder…** and choose `C:\dev\lme`.
+folder control → **Open folder…** and choose `A:\Documents\Claude\work\lme`.
 
 **Claude Code in the terminal:**
 
 ```powershell
-cd C:\dev\lme
+cd A:\Documents\Claude\work\lme
 claude
 ```
 
