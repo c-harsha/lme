@@ -22,12 +22,12 @@ https://raw.githubusercontent.com/c-harsha/lme/main/data/<metal>.csv
 ## Run locally
 
 The daily refresh runs on GitHub Actions, so you only need this to work on the code. Use
-Python 3.12, the version CI uses.
+Python 3.13, the version CI uses.
 
 **Windows** (PowerShell; full walkthrough in [WINDOWS_SETUP.md](WINDOWS_SETUP.md))
 
 ```powershell
-py -3.12 -m venv .venv
+python3.13 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 .venv\Scripts\python.exe fetcher.py
 ```
@@ -35,7 +35,7 @@ py -3.12 -m venv .venv
 **Linux / macOS**
 
 ```bash
-python3.12 -m venv .venv
+python3.13 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python fetcher.py
 ```

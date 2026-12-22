@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- Moved from Python 3.12 to 3.13, in the refresh workflow and for local development.
+  `WINDOWS_SETUP.md` now installs Python from the Microsoft Store and uses the
+  `python3.13` command instead of `py -3.12`.
 - The refresh workflow only runs on pushes that touch the fetch code, its
   dependencies or the workflow itself, and queues overlapping runs instead of
   cancelling them (a cancelled run never sent its fail ping).

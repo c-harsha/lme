@@ -46,7 +46,7 @@ work on both.
 From the repo root:
 
 ```bash
-.venv/Scripts/python -m pip install -r requirements.txt   # CI uses Python 3.12
+.venv/Scripts/python -m pip install -r requirements.txt   # CI uses Python 3.13
 .venv/Scripts/python -m py_compile fetcher.py healthcheck.py
 
 # Live check: parse the current year for every metal, without writing CSVs
@@ -106,8 +106,8 @@ Otherwise delete that one file and run `fetcher.py`, which rebuilds it from 2008
 `git diff --stat data/` before committing.
 
 **Changing dependencies.** Pins are deliberate (pandas: patch releases only). Bump one at a time,
-reinstall, run the live check, and confirm Windows wheels exist for Python 3.12. If you change the
-Python version, change it in `refresh.yml` and in every doc that mentions 3.12.
+reinstall, run the live check, and confirm Windows wheels exist for Python 3.13. If you change the
+Python version, change it in `refresh.yml` and in every doc that mentions 3.13.
 
 **Rotating the ping key.** The user rotates it in Healthchecks.io and runs
 `gh secret set HC_PING_URL`, pasting the URL at the prompt. Never ask for the URL in chat.

@@ -23,12 +23,12 @@ administrator, but some installers may ask for permission.
 ```powershell
 winget install --id Git.Git -e
 winget install --id GitHub.cli -e
-winget install --id Python.Python.3.12 -e
+winget install --id 9PNRBTZXMB4Z --source msstore
 winget install --id Anthropic.Claude -e
 ```
 
-These are Git for Windows (which includes Git Bash), the GitHub CLI, the same Python version CI
-uses, and Claude Desktop.
+These are Git for Windows (which includes Git Bash), the GitHub CLI, Python 3.13 from the
+Microsoft Store (the same Python version CI uses), and Claude Desktop.
 
 If you also want Claude Code in the terminal:
 
@@ -41,7 +41,7 @@ irm https://claude.ai/install.ps1 | iex
 ```powershell
 git --version
 gh --version
-py -3.12 --version
+python3.13 --version
 ```
 
 Each should print a version number. If one says "not recognized", sign out of Windows and back
@@ -88,12 +88,12 @@ git status
 ## 5. Create the Python environment
 
 ```powershell
-py -3.12 -m venv .venv
+python3.13 -m venv .venv
 .venv\Scripts\python.exe -m pip install --upgrade pip
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Every dependency has a ready-made Windows (x64) package for Python 3.12 (checked 2026-12-22),
+Every dependency has a ready-made Windows (x64) package for Python 3.13 (checked 2026-12-22),
 so nothing should need compiling.
 
 ## 6. Check that it works
@@ -172,14 +172,17 @@ Only do this once every check in step 6 passes on Windows.
 
 ## Troubleshooting
 
-- **`python` or `python3` opens the Microsoft Store or prints nothing.** That's a Windows alias,
-  not Python. Use `.venv\Scripts\python.exe`, or `py -3.12` before the virtualenv exists.
-- **`py` isn't recognized.** Open a new PowerShell window. If that doesn't help, reinstall
-  Python 3.12 from python.org with the "py launcher" option ticked.
+- **`python` or `python3` opens the Microsoft Store, prints nothing or runs another version.** Use
+  `.venv\Scripts\python.exe`, or `python3.13` before the virtualenv exists.
+- **`python3.13` isn't recognized.** Open a new PowerShell window. If that doesn't help, check that
+  Python 3.13 is turned on under Settings → Apps → Advanced app settings → App execution aliases,
+  or reinstall it from the Microsoft Store.
+- **`py` isn't recognized.** The Microsoft Store version of Python 3.13 doesn't include the `py`
+  launcher. Use `python3.13`.
 - **`Activate.ps1 cannot be loaded because running scripts is disabled`.** You don't need to
   activate the virtualenv; call `.venv\Scripts\python.exe` directly, as above.
 - **pip tries to build pandas or lxml from source.** The virtualenv isn't using 64-bit (x64)
-  Python 3.12. Delete `.venv` and repeat step 5.
+  Python 3.13. Delete `.venv` and repeat step 5.
 - **`git push` asks for a username or password.** Run `gh auth setup-git`.
 - **A push is rejected and mentions the `workflow` scope.** Run
   `gh auth refresh -h github.com -s workflow`.
