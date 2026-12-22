@@ -18,6 +18,8 @@ interface: don't change them without asking the user.
 | `.github/workflows/refresh.yml` | Runs the fetch daily on `ubuntu-latest` and commits the CSVs |
 | `data/*.csv` | Generated output: `date,cash_settlement,three_month,lme_stock`, from 2008-01-02 |
 | `requirements.txt` | Pinned dependencies |
+| `docs/` | Dashboard, served by GitHub Pages at <https://c-harsha.github.io/lme/> |
+| `tests/calc.test.mjs` | Checks for the dashboard calculations |
 
 How a run works: `refresh_all()` handles the metals one by one. `refresh_metal()` reads the
 existing CSV, downloads each year from its last date onward (`_fetch_year()`), checks the column
@@ -72,9 +74,28 @@ gh run watch <run-id> --exit-status
 sleeps 2–3 hours before retrying, so don't run it in the foreground while westmetall.com is
 failing. Don't set `HC_PING_URL` locally: it would ping the production check.
 
-There is no test suite. After changing `fetcher.py` or the dependencies, run the compile and live
+The Python code has no test suite. After changing `fetcher.py` or the dependencies, run the compile and live
 checks. After changing `healthcheck.py`, run the compile and ping checks. In early January the
 live check can show 0 rows until the year's first prices appear; that isn't an error.
+
+## Dashboard
+
+A static page with no build step, libraries or trackers. GitHub Pages publishes `docs/` from `main`
+on every push, which doesn't start a data refresh.
+
+- `docs/calc.js` holds every calculation (alloys, rupees, dates, % change) and never touches the
+  page. `docs/app.js` draws the page. `METALS` in `app.js` lists what is shown, with alloy weights.
+- It reads `data/*.csv` here and `data/usd.csv` in `c-harsha/sbi-tt` from raw.githubusercontent.com,
+  and stops with an error if their columns change. The Content-Security-Policy in `index.html`
+  blocks every other site.
+- Colours belong to a metal (`c` in `METALS`) and are chosen to stay apart for colour-blind
+  readers in that order. There are eight, so a ninth metal needs a different design, not a new hue.
+- After a change, run the checks (Node, no packages needed), then open the page and look at it:
+
+```bash
+node --test tests/calc.test.mjs
+.venv/Scripts/python -m http.server 8000 --directory docs --bind 127.0.0.1   # http://127.0.0.1:8000
+```
 
 ## Maintenance
 

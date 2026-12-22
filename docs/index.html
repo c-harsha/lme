@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://raw.githubusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>LME metal prices</title>
+<meta name="description" content="Daily LME metal and copper-nickel prices in rupees and US dollars.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23257de0'/%3E%3Cpath d='M3 11l3-4 3 2 4-5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>LME metal prices</h1>
+  <p id="asof" class="muted">Loading prices…</p>
+</header>
+<main id="main" aria-busy="true">
+  <p id="error" class="notice" role="alert" hidden></p>
+
+  <section class="controls" aria-label="Graph settings">
+    <div class="group" id="presets" role="group" aria-label="Date range"></div>
+    <div class="dates">
+      <label>From <input type="date" id="from"></label>
+      <label>To <input type="date" id="to"></label>
+    </div>
+    <label>Unit
+      <select id="unit">
+        <option value="inr_kg">₹ per kg</option>
+        <option value="inr_t">₹ per tonne</option>
+        <option value="usd_t">US$ per tonne</option>
+      </select>
+    </label>
+    <label id="side-label">SBI rate
+      <select id="side">
+        <option value="sell">TT sell</option>
+        <option value="buy">TT buy</option>
+      </select>
+    </label>
+    <label>Show
+      <select id="mode">
+        <option value="price">Price</option>
+        <option value="pct">% change</option>
+      </select>
+    </label>
+  </section>
+  <p id="range-note" class="notice" role="status" hidden></p>
+
+  <figure class="card">
+    <figcaption>
+      <h2 id="chart-title"></h2>
+      <button type="button" id="unzoom" hidden>Undo zoom</button>
+    </figcaption>
+    <div id="legend" role="group" aria-label="Metals on the graph"></div>
+    <div id="chart" tabindex="0" role="img" aria-describedby="chart-help"></div>
+    <div id="tip" hidden></div>
+    <p id="chart-help" class="muted small">Point at the graph for prices, or use the arrow keys. With a mouse, drag across it to zoom in.</p>
+  </figure>
+
+  <section class="card">
+    <h2>Price change calculator</h2>
+    <div class="controls">
+      <label>Metal <select id="calc-metal"></select></label>
+      <label>From <input type="date" id="calc-from"></label>
+      <label>To <input type="date" id="calc-to"></label>
+      <button type="button" id="calc-sync">Use graph dates</button>
+    </div>
+    <div id="calc-out" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2 id="summary-title"></h2>
+    <div class="scroll"><table id="summary"></table></div>
+  </section>
+
+  <details class="card" id="daily-box">
+    <summary>Daily prices for this range</summary>
+    <div class="scroll"><table id="daily"></table></div>
+    <button type="button" id="more" hidden>Show more</button>
+  </details>
+
+  <footer class="muted small">
+    <p>Metals are LME cash settlement prices from <a href="https://www.westmetall.com/en/markdaten.php">westmetall.com</a>. Cu-Ni 90-10 and 70-30 are calculated as metal value only: 90% or 70% copper, the rest nickel. No duty, GST, premium or fabrication cost is included.</p>
+    <p>Rupee prices use the <a href="https://github.com/c-harsha/sbi-tt">SBI TT rate</a> for the day, or the last one before it. SBI rates start on 6 Jan 2020, so rupee prices do too.</p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

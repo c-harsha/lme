@@ -13,6 +13,23 @@ Each CSV has columns `date, cash_settlement, three_month, lme_stock` with histor
 | Aluminium | `data/aluminium.csv` | [LME_Al_cash](https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Al_cash) |
 | Nickel | `data/nickel.csv` | [LME_Ni_cash](https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Ni_cash) |
 
+## Dashboard
+
+**<https://c-harsha.github.io/lme/>** shows interactive graphs of all six metals, plus Cu-Ni 90-10
+and 70-30, in ₹/kg, ₹/tonne or US$/tonne.
+
+- Choose a ready-made range (1 week to 10 years, or all), enter any two dates, or drag across the
+  graph to zoom in. The page address remembers the view, so you can bookmark it.
+- The calculator gives the price increase and % increase between any two dates. In rupees it also
+  splits the increase into the metal's part and the exchange rate's part.
+- Metals are LME cash settlement prices. The Cu-Ni alloys are metal value only: 90% or 70% copper,
+  the rest nickel, with no duty, GST, premium or fabrication cost.
+- Rupee prices use the SBI TT sell rate (or TT buy) from
+  [c-harsha/sbi-tt](https://github.com/c-harsha/sbi-tt), taking the last earlier rate on days
+  without one. Those rates start on 2020-01-06, so rupee prices do too.
+
+It's a static page in `docs/`, served by GitHub Pages, that reads the CSVs directly.
+
 ## Raw URL for Sheets / Excel
 
 ```
