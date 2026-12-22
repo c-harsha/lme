@@ -215,7 +215,10 @@ function niceTicks(lo, hi, count) {
   const step = [1, 2, 2.5, 5, 10].find((s) => s * mag >= raw) * mag;
   const out = [];
   for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-6; v += step) out.push(Math.abs(v) < step / 1e6 ? 0 : v);
-  return { ticks: out, step };
+  // Minor lines split each step into round parts: 200 into 50s, 100 into 20s, 250 into 50s.
+  const minorStep = step / (step === 2 * mag ? 4 : 5), minor = [];
+  for (let n = Math.ceil(lo / minorStep); n * minorStep <= hi; n++) minor.push(n * minorStep);
+  return { ticks: out, step, minor, minorStep };
 }
 
 function timeTicks(from, to, count) {
@@ -226,17 +229,28 @@ function timeTicks(from, to, count) {
       const s = fromDays(d);
       out.push([s, `${+s.slice(8)} ${MONTHS[s.slice(5, 7) - 1]}`]);
     }
-    return out;
+    return { major: out, minor: step > 1 ? dayStarts(from, to, 1) : [] };
   }
   const months = [1, 2, 3, 4, 6, 12, 24, 36, 60].find((m) => span / 30.4 / m <= count) ?? 120;
-  let y = +from.slice(0, 4), m = 0;
-  for (;;) {
-    const s = `${y}-${String(m + 1).padStart(2, "0")}-01`;
+  const label = (s) => (months >= 12 ? s.slice(0, 4) : `${MONTHS[s.slice(5, 7) - 1]} ${s.slice(0, 4)}`);
+  return {
+    major: monthStarts(from, to, months).map((s) => [s, label(s)]),
+    minor: months === 1 ? dayStarts(from, to, 7) : monthStarts(from, to, { 12: 3, 24: 6 }[months] ?? (months > 12 ? 12 : 1)),
+  };
+}
+
+function dayStarts(from, to, step) {
+  const out = [];
+  for (let d = toDays(from); d <= toDays(to); d += step) out.push(fromDays(d));
+  return out;
+}
+
+function monthStarts(from, to, step) {
+  const out = [];
+  for (let y = +from.slice(0, 4), m = 0; ; m += step) {
+    const s = new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10);
     if (s > to) return out;
-    if (s >= from) out.push([s, months >= 12 ? `${y}` : `${MONTHS[m]} ${y}`]);
-    m += months;
-    y += Math.floor(m / 12);
-    m %= 12;
+    if (s >= from) out.push(s);
   }
 }
 
@@ -269,7 +283,7 @@ function drawChart() {
   for (const l of lines) for (const v of l.y) { if (v < lo) lo = v; if (v > hi) hi = v; }
   const pad = (hi - lo) * 0.06 || Math.abs(hi) * 0.02 || 1;
   lo -= pad; hi += pad;
-  const { ticks, step } = niceTicks(lo, hi, 6);
+  const { ticks, step, minor, minorStep } = niceTicks(lo, hi, 6);
   const dec = [0, 1, 2].find((d) => Math.abs(step * 10 ** d - Math.round(step * 10 ** d)) < 1e-6) ?? 3;
   const tickText = ticks.map((v) => (pct ? `${number(v, dec)}%`.replace("-", "−") : number(v, dec)));
 
@@ -283,13 +297,20 @@ function drawChart() {
   const x = (date) => left + ((toDays(date) - d0) / (d1 - d0)) * (W - left - right);
   const y = (v) => H - bottom - ((v - lo) / (hi - lo)) * (H - top - bottom);
 
+  const time = timeTicks(state.from, state.to, Math.max(2, Math.floor((W - left - right) / (W > 640 ? 85 : 66))));
+  const across = (v, cls) => svg("line", { x1: left, x2: W - right, y1: y(v), y2: y(v), class: cls });
+  const down = (date, cls) => svg("line", { x1: x(date), x2: x(date), y1: top, y2: H - bottom, class: cls });
+  // Leave minor lines out where they would be too close together to read.
+  if (y(0) - y(minorStep) >= 7) root.append(...minor.map((v) => across(v, "minor")));
+  if (time.minor.length > 1 && x(time.minor[1]) - x(time.minor[0]) >= 7) root.append(...time.minor.map((d) => down(d, "minor")));
+  root.append(...time.major.map(([d]) => down(d, "grid")));
   ticks.forEach((v, i) => {
-    root.append(svg("line", { x1: left, x2: W - right, y1: y(v), y2: y(v), class: "grid" }),
+    root.append(across(v, "grid"),
       svg("text", { x: left - 8, y: y(v) + 4, "text-anchor": "end" }, tickText[i]));
   });
   root.append(svg("line", { x1: left, x2: W - right, y1: H - bottom, y2: H - bottom, class: "axis" }));
   if (pct && lo < 0 && hi > 0) root.append(svg("line", { x1: left, x2: W - right, y1: y(0), y2: y(0), class: "axis" }));
-  for (const [date, text] of timeTicks(state.from, state.to, Math.max(2, Math.floor((W - left - right) / (W > 640 ? 85 : 66))))) {
+  for (const [date, text] of time.major) {
     const at = x(date), half = text.length * 3.4;
     if (at - half < 0 || at + half > W) continue;
     root.append(svg("text", { x: at, y: H - 8, "text-anchor": "middle" }, text));
