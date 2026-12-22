@@ -30,6 +30,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   close) so official prices are reliably settled before the run.
 
 ### Added
+- `WINDOWS_SETUP.md`: step-by-step guide to moving development to a Windows computer,
+  with checks, Claude Desktop / Claude Code setup and troubleshooting.
+- `CLAUDE.md` maintenance section: checking the job's health, diagnosing failed runs,
+  rebuilding a CSV, changing dependencies and rotating the ping key. One-time setup
+  steps moved out to `WINDOWS_SETUP.md`.
+- README has Windows and Linux/macOS commands for running locally, and notes that
+  GitHub often starts scheduled runs hours late.
 - `.gitattributes` keeps text files, including the CSVs, stored with LF on every
   platform. CSVs written on Windows (CRLF) are committed as LF, so diffs show only
   real data changes.

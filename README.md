@@ -21,20 +21,37 @@ https://raw.githubusercontent.com/c-harsha/lme/main/data/<metal>.csv
 
 ## Run locally
 
-```bash
-pip install -r requirements.txt   # CI uses Python 3.12
-python fetcher.py
+The daily refresh runs on GitHub Actions, so you only need this to work on the code. Use
+Python 3.12, the version CI uses.
+
+**Windows** (PowerShell; full walkthrough in [WINDOWS_SETUP.md](WINDOWS_SETUP.md))
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe fetcher.py
 ```
+
+**Linux / macOS**
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python fetcher.py
+```
+
+This updates the files in `data/`; `git restore data/` undoes it.
 
 If the refresh fails (for example, westmetall.com is down), `fetcher.py` waits 2–3 hours
 and tries once more before exiting with an error. Press Ctrl+C to stop it sooner.
 
-Health pings are skipped locally unless you export `HC_PING_URL` (the base check URL);
+Health pings are skipped locally unless you set `HC_PING_URL` (the base check URL);
 see [Monitoring](#monitoring).
 
 ## How the refresh runs
 
-- **When:** daily at 20:00 UTC (~3 hours after the LME official settlement), on pushes to
+- **When:** scheduled daily for 20:00 UTC (~3 hours after the LME official settlement),
+  though GitHub often starts scheduled runs several hours late. It also runs on pushes to
   `main` that change `fetcher.py`, `healthcheck.py`, `requirements.txt` or the workflow, and
   on demand from the Actions tab. Docs and data commits don't start a run. If a run is
   already going, the new one waits for it instead of cancelling it.
@@ -73,6 +90,11 @@ and forks need no configuration.
 
 To rotate the ping key, rotate it in the Healthchecks.io project and update the `HC_PING_URL`
 secret; no code change is needed.
+
+## Maintaining this repo
+
+[CLAUDE.md](CLAUDE.md) covers checks, common failures and Git rules; Claude Desktop and Claude
+Code read it automatically. [WINDOWS_SETUP.md](WINDOWS_SETUP.md) sets up a new Windows computer.
 
 ## Notes
 
