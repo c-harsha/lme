@@ -22,8 +22,8 @@ const PAGE = 250;
 
 const $ = (id) => document.getElementById(id);
 const state = {
-  unit: "inr_kg", side: "sell", mode: "price", preset: "1Y", from: "", to: "",
-  on: new Set(["copper", "cuni9010", "cuni7030"]),
+  unit: "inr_kg", side: "sell", mode: "price", preset: "3M", from: "", to: "",
+  on: new Set(["copper", "aluminium"]),
 };
 let usd = {};      // id -> [{date, usd}]
 let rates = [];
